@@ -48,7 +48,7 @@ Sends the request for password recovery
     - email (string)   
 
 **Result data structure:**  
-- user: {id, first_name, last_name, email, classes_left, last_class_purchased, picture, uid, active, coupon, credits}  
+- user: {id, first_name, last_name, email, active}     
 - token
 
 ### Password change  
@@ -65,11 +65,11 @@ Changes the password
     - password_confirmation (string)   
 
 **Result data structure:**  
-- user: {id, first_name, last_name, email, classes_left, last_class_purchased, picture, uid, active, coupon, credits}  
+- user: {id, first_name, last_name, email, active}   
 
 ###Register
 POST /users/sign_up   
-Registers a new user  
+Registers a new user. NOTE: It does not log in a user automatically, the user needs to be activated by the admin.  
 **Parameters:**
 - user = a user object
     - first_name (string)
@@ -79,7 +79,7 @@ Registers a new user
     - password_confirmation (required, string)   
 
 **Result data structure:**  
-- user: {id, first_name, last_name, email, classes_left, last_class_purchased, picture, uid, active, coupon, credits}   
+- user: {id, first_name, last_name, email, active}   
 - headers: {access-token, uid, client, expiry, token-type}   
 
 ##Tiles
