@@ -91,7 +91,7 @@ Gets the tile types available
 - headers: {access-token, uid, client, expiry, token-type}  
 
 **Result data structure:**  
-- tile_types: [{key (string), value(string)]}   
+- tile_types: [{key (string), value(string)}]   
 
 ###Get Tiles by Tile Type
 Get /tiles/by_tile_type   
@@ -103,3 +103,13 @@ Gets the tiles available by tile type.
 **Result data structure:**  
 - tiles: [{id, url, tile_type, active}]   
 
+##Colors
+
+###Get available Colors  
+Get /colors   
+Gets the available colors
+**Parameters:**
+- headers: {access-token, uid, client, expiry, token-type}  
+
+**Result data structure:**  
+- colors: [{id, name, hex_value, active}]   
