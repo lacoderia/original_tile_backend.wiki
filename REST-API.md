@@ -1,0 +1,98 @@
+#General
+##Response  
+The response for all services follows the JSON API standard with the following structure:  
+- {"resource":{"attribute":"value"}} OR
+- {"resources":[{"attribute":"value"},{"attribute":"value"}]} OR
+- {"errors":[{"id":"identifier","title":"description"}]}
+
+Examples:  
+
+`{"user":{"id":1, "first_name":"Arnulfo", "last_name":"Quimare", "email":"usuario_prueba@email.com", "classes_left":2,"last_class_purchased":"2016-03-09T21:33:54.386Z","picture":"url","uid":"XID3423423"}}`
+
+`{"errors":[{"id":"not_found","title":"Not found record not found"}]}`
+
+#Services  
+## Authentication  
+### Login  
+POST /users/sign_in  
+Logins a user  
+**Parameters:**
+- user = a user object
+    - email (string)
+    - password (string)   
+
+**Result data structure:**  
+- user: {id, first_name, last_name, email, classes_left, last_class_purchased, picture, uid, active}   
+- headers: {access-token, uid, client, expiry, token-type}   
+
+### Logout  
+GET /logout  
+Logs out a user  
+
+### Session  
+GET /session   
+Obtains the logged user's session, if there's any  
+
+**Parameters(obtained by sign up or sign in):**  
+- headers: {access-token, uid, client, expiry, token-type}   
+
+**Result data structure:**  
+- user: {id, first_name, last_name, email, classes_left, last_class_purchased, picture, uid, active, coupon, credits}  
+
+### Password recovery  
+POST /users/password   
+Sends the request for password recovery  
+**Parameters:**  
+- utf8 = with value "V" (string)
+- user = a user object
+    - email (string)   
+
+**Result data structure:**  
+- user: {id, first_name, last_name, email, classes_left, last_class_purchased, picture, uid, active, coupon, credits}  
+- token
+
+### Password change  
+
+The reset password e-mail will include the link: to http://n-bici.com?reset_password_token=[TOKEN]. The form should be submitted following these parameters:   
+
+PUT /auth/password   
+Changes the password  
+**Parameters:**  
+- utf8 = with value "V" (string)
+- user = a user object
+    - reset_password_token (string)
+    - password (string)
+    - password_confirmation (string)   
+
+**Result data structure:**  
+- user: {id, first_name, last_name, email, classes_left, last_class_purchased, picture, uid, active, coupon, credits}  
+
+###Register
+POST /users/sign_up   
+Registers a new user  
+**Parameters:**
+- user = a user object
+    - first_name (string)
+    - last_name (string)
+    - email (required, string)
+    - password (required, string)
+    - password_confirmation (required, string)   
+
+**Result data structure:**  
+- user: {id, first_name, last_name, email, classes_left, last_class_purchased, picture, uid, active, coupon, credits}   
+- headers: {access-token, uid, client, expiry, token-type}   
+
+##Users
+
+###Update
+PUT /users/[user_id]   
+Edits user's attributes   
+**Parameters:**
+- user = a user object
+    - first_name (string)
+    - last_name (string)
+    - password (required, string)
+    - password_confirmation (required, string)   
+
+**Result data structure:**  
+- user: {id, first_name, last_name, email, classes_left, last_class_purchased, picture, uid, active, coupon, credits}  
