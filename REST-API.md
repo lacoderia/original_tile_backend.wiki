@@ -82,17 +82,24 @@ Registers a new user
 - user: {id, first_name, last_name, email, classes_left, last_class_purchased, picture, uid, active, coupon, credits}   
 - headers: {access-token, uid, client, expiry, token-type}   
 
-##Users
+##Tiles
 
-###Update
-PUT /users/[user_id]   
-Edits user's attributes   
+###Get Tile Types
+Get /tiles/tile_types   
+Gets the tile types available
 **Parameters:**
-- user = a user object
-    - first_name (string)
-    - last_name (string)
-    - password (required, string)
-    - password_confirmation (required, string)   
+- headers: {access-token, uid, client, expiry, token-type}  
 
 **Result data structure:**  
-- user: {id, first_name, last_name, email, classes_left, last_class_purchased, picture, uid, active, coupon, credits}  
+- tile_types: [{key (string), value(string)]}   
+
+###Get Tiles by Tile Type
+Get /tiles/by_tile_type   
+Gets the tiles available by tile type.    
+**Parameters:**
+- tile_type: string    
+- headers: {access-token, uid, client, expiry, token-type}  
+
+**Result data structure:**  
+- tiles: [{id, url, tile_type, active}]   
+
