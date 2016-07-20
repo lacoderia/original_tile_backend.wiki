@@ -113,3 +113,14 @@ Gets the available colors
 
 **Result data structure:**  
 - colors: [{id, name, hex_value, active}]   
+
+##Projects
+
+###By logged in user
+Get /projects/by_user   
+Gets the saved projects by user.   
+**Parameters:**
+- headers: {access-token, uid, client, expiry, token-type}  
+
+**Result data structure:**  
+- projects: [{id, url, name}]   
