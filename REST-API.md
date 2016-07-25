@@ -106,7 +106,7 @@ Gets the tiles available by tile type.
 - headers: {access-token, uid, client, expiry, token-type}  
 
 **Result data structure:**  
-- tiles: [{id, url, tile_type, active}]   
+- tiles: [{id, image, tile_type, active}]   
 
 ##Colors
 
