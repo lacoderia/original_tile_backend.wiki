@@ -91,7 +91,7 @@ Registers a new user. NOTE: It does not log in a user automatically, the user ne
 
 ###Get Tile Types
 Get /tile_types   
-Gets the tile types available
+Gets the tile types available   
 **Parameters:**
 - headers: {access-token, uid, client, expiry, token-type}  
 
