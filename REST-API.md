@@ -87,16 +87,18 @@ Registers a new user. NOTE: It does not log in a user automatically, the user ne
 - user: {id, first_name, last_name, email, active}   
 - headers: {access-token, uid, client, expiry, token-type}   
 
-##Tiles
+##Tile Types  
 
 ###Get Tile Types
-Get /tiles/tile_types   
+Get /tile_types   
 Gets the tile types available
 **Parameters:**
 - headers: {access-token, uid, client, expiry, token-type}  
 
 **Result data structure:**  
-- tile_types: [{key (string), value(string)}]   
+- tile_types: [{key (string), value(string), centimeters(float), inches(float)}]   
+
+##Tiles  
 
 ###Get Tiles by Tile Type
 Get /tiles/by_tile_type   
