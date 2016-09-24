@@ -131,3 +131,14 @@ Gets the saved projects by user.
 
 **Result data structure:**  
 - projects: [{id, url, name}]   
+
+###Save
+Post /projects/save   
+Save a new projects for the user.   
+**Parameters:**
+- headers: {access-token, uid, client, expiry, token-type}
+- name: the project's name  
+- url: the filename or url in which it is stored  
+
+**Result data structure:**  
+- project: {id, url, name}   
