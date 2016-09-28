@@ -142,3 +142,13 @@ Save a new projects for the user.
 
 **Result data structure:**  
 - project: {id, url, name}   
+
+###Delete
+Delete /projects/[project_id]   
+Delete a project for the user and returns the projects left.   
+**Parameters:**
+- headers: {access-token, uid, client, expiry, token-type}
+- project_id: path parameter, project_id (integer)
+
+**Result data structure:**  
+- projects: [{id, url, name}]   
