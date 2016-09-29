@@ -130,7 +130,7 @@ Gets the saved projects by user.
 - headers: {access-token, uid, client, expiry, token-type}  
 
 **Result data structure:**  
-- projects: [{id, url, name}]   
+- projects: [{id, url, name, filename}]   
 
 ###Save
 Post /projects/save   
@@ -141,7 +141,7 @@ Save a new projects for the user.
 - url: the filename or url in which it is stored  
 
 **Result data structure:**  
-- project: {id, url, name}   
+- project: {id, url, name, filename}   
 
 ###Delete
 Delete /projects/[project_id]   
@@ -151,4 +151,4 @@ Delete a project for the user and returns the projects left.
 - project_id: path parameter, project_id (integer)
 
 **Result data structure:**  
-- projects: [{id, url, name}]   
+- projects: [{id, url, name, filename}]   
