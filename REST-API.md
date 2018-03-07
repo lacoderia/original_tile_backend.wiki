@@ -96,7 +96,7 @@ Gets the tile types available
 - headers: {access-token, uid, client, expiry, token-type}  
 
 **Result data structure:**  
-- tile_types: [{key (string), value(string), centimeters(float), inches(float)}]   
+- tile_types: [{key (string), value(string), centimeters(float), inches(float), shape(string)}]   
 
 ##Tiles  
 
